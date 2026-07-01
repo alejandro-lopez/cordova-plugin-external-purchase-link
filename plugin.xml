@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin id="cordova-plugin-external-purchase-link" version="1.0.0" xmlns="http://apache.org/cordova/ns/plugins/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>ExternalPurchaseLink</name>
+    <description>Cordova plugin for opening external purchase links on iOS.</description>
+    <license>MIT</license>
+    <keywords>cordova,ios,external,purchase,link</keywords>
+
+    <engines>
+        <engine name="cordova-ios" version=">=6.2.0" />
+    </engines>
+
+    <js-module name="ExternalPurchaseLink" src="www/ExternalPurchaseLink.js">
+        <clobbers target="window.ExternalPurchaseLink" />
+    </js-module>
+
+    <platform name="ios">
+        <config-file target="config.xml" parent="/*">
+            <feature name="ExternalPurchaseLink">
+                <param name="ios-package" value="ExternalPurchaseLink" />
+                <param name="onload" value="false" />
+            </feature>
+        </config-file>
+
+        <framework src="UIKit.framework" />
+        <framework src="StoreKit.framework" />
+        <source-file src="src/ios/ExternalPurchaseLink.swift" />
+    </platform>
+</plugin>
